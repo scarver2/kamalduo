@@ -5,6 +5,6 @@ source 'https://rubygems.org'
 ruby file: ".ruby-version"
 
 gem 'dotenv', '~> 3.2', require: false
-gem 'puma', '~> 7.1'
+gem 'puma', '~> 7.2'
 gem 'rackup', '~> 2.3'
 gem 'sinatra', '~> 4.2'
