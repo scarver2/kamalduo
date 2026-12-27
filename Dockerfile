@@ -34,7 +34,7 @@ ENV RACK_ENV=${RACK_ENV} \
 # Install app dependencies
 RUN gem install bundler:$BUNDLER_VERSION
 COPY .ruby-version Gemfile Gemfile.lock ./
-RUN bundle install \
+RUN BUNDLE_FROZEN=true bundle install \
   && rm -rf "${BUNDLE_PATH}"/ruby/*/cache \
   "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git
 

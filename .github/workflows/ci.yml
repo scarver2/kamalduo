@@ -33,3 +33,5 @@ jobs:
               abort "#{path}: #{response.status}" unless response.status == 200 && response.body == body
             end
           '
+      - name: Build the frozen container without publishing
+        run: docker build --tag kamalduo-ci:${{ github.sha }} .
