@@ -12,6 +12,7 @@ jobs:
     env:
       RACK_ENV: test
       BUNDLE_FROZEN: "true"
+      BUNDLE_VERSION: "4.1.4"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -19,6 +20,7 @@ jobs:
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version-file: .ruby-version
+          bundler: '4.1.4'
           bundler-cache: true
       - name: Verify stable Ruby
         run: ruby -e 'abort RUBY_DESCRIPTION unless RUBY_VERSION == File.read(".ruby-version").strip && RUBY_PATCHLEVEL >= 0'
