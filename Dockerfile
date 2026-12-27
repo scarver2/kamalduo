@@ -1,5 +1,5 @@
 # Set Ruby version for the container
-ARG RUBY_VERSION=4.0.0
+ARG RUBY_VERSION=4.1.0
 FROM ruby:$RUBY_VERSION-slim
 
 # Set Ruby environment variables
