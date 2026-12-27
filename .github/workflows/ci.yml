@@ -19,14 +19,14 @@ jobs:
           persist-credentials: false
       - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
-          ruby-version-file: .ruby-version
+          ruby-version: '4.1.0'
           bundler: '4.1.4'
           bundler-cache: true
       - name: Verify stable Ruby
         run: ruby -e 'abort RUBY_DESCRIPTION unless RUBY_VERSION == File.read(".ruby-version").strip && RUBY_PATCHLEVEL >= 0'
       - name: Exercise Rack application in process
         run: |
-          bundle exec ruby -I. -rapp -rrack/mock -e '
+          bundle exec ruby -I. -rbundler/setup -rapp -rrack/mock -e '
             request = Rack::MockRequest.new(App)
             {"/" => "Howdy World!", "/healthz" => "OK"}.each do |path, body|
               response = request.get(path)
