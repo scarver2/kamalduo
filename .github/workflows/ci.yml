@@ -1,0 +1,41 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RACK_ENV: test
+      BUNDLE_FROZEN: "true"
+      BUNDLE_VERSION: "4.1.4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '4.1.0'
+          bundler: '4.1.4'
+          bundler-cache: true
+      - name: Verify stable Ruby
+        run: ruby -e 'abort RUBY_DESCRIPTION unless RUBY_VERSION == File.read(".ruby-version").strip && RUBY_PATCHLEVEL >= 0'
+      - name: Check locked dependencies for known vulnerabilities
+        run: |
+          gem install bundler-audit --version 0.9.3 --no-document
+          bundle-audit check --update
+      - name: Exercise Rack application in process
+        run: |
+          bundle exec ruby -I. -rbundler/setup -rapp -rrack/mock -e '
+            request = Rack::MockRequest.new(App)
+            {"/" => "Howdy World!", "/healthz" => "OK"}.each do |path, body|
+              response = request.get(path)
+              abort "#{path}: #{response.status}" unless response.status == 200 && response.body == body
+            end
+          '
+      - name: Build the frozen container without publishing
+        run: docker build --tag kamalduo-ci:${{ github.sha }} .
